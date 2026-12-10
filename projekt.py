@@ -1,12 +1,12 @@
-def rozbij_na_tokeny(tekst):
+def rozbij_na_tokeny(tekst):#rozbija na tokeny i tworzy pusta liste ustawwiajac przy tym indeks =0
     tokeny = []
     i = 0
-    while i < len(tekst):
+    while i < len(tekst):#powtarza dopoki sa znaki do checka
         znak = tekst[i]
-        if znak.isspace():
+        if znak.isspace():#sprawdza znaki białe takie jak spacje i przechodzi do kolejnego znaku
             i += 1
             continue
-        czy_minus_ujemny = (
+        czy_minus_ujemny = (#sprawdza czy minus jest liczba ujemna a jezeli nie to czy jest znakiem ktory liczy cos
             znak == "-"
             and (
                 len(tokeny) == 0
@@ -14,32 +14,32 @@ def rozbij_na_tokeny(tekst):
             )
         )
         if czy_minus_ujemny:
-            j = i + 1
-            while j < len(tekst) and tekst[j].isspace():
+            j = i + 1#pomocniczy inedeks za minusem
+            while j < len(tekst) and tekst[j].isspace():#pomija znaki białe
                 j += 1
-            if j < len(tekst) and tekst[j] == "(":
+            if j < len(tekst) and tekst[j] == "(":#sprawdza czy po minusie jest nawias
                 tokeny.append(-1.0)
                 tokeny.append("*")
                 i += 1
                 continue
-        if znak.isdigit() or znak == "." or czy_minus_ujemny:
+        if znak.isdigit() or znak == "." or czy_minus_ujemny:#sprawdza czy zaczyna sie liczba
             liczba_tekst = ""
             if czy_minus_ujemny:
                 liczba_tekst += "-"
                 i += 1
             kropki = 0
-            while i < len(tekst) and (
-                tekst[i].isdigit() or tekst[i] == "."
+            while i < len(tekst) and (#sprawdza dopoki nie skonczy tekstu
+                tekst[i].isdigit() or tekst[i] == "."#liczba moze zawierac liczbe lub kropke
             ):
                 if tekst[i] == ".":
                     kropki += 1
                     if kropki > 1:
                         raise ValueError("Za dużo kropek w liczbie.")
-                liczba_tekst += tekst[i]
+                liczba_tekst += tekst[i]#dodaje cyfre lub kropke do liczby
                 i += 1
-            if liczba_tekst in ["-", ".", "-."]:
+            if liczba_tekst in ["-", ".", "-."]:#wykrywa niekompletna liczbe
                 raise ValueError("Niepoprawna liczba.")
-            tokeny.append(float(liczba_tekst))
+            tokeny.append(float(liczba_tekst))#zamienia tekst na liczbe i dodaje ja do listy
             continue
         if znak in ["+", "-", "*", "/", "(", ")"]:
             tokeny.append(znak)
@@ -54,12 +54,12 @@ def na_onp(tokeny):
     wyjscie = []
     stos = []
     for token in tokeny:
-        if isinstance(token, float):
+        if isinstance(token, float):#sprawdza czy token jest liczbą
             wyjscie.append(token)
         elif token == "(":
             stos.append(token)
         elif token == ")":
-            while len(stos) > 0 and stos[-1] != "(":
+            while len(stos) > 0 and stos[-1] != "(":#zdejmuje operatory az do nawiasu
                 wyjscie.append(stos.pop())
             if len(stos) == 0:
                 raise ValueError("Brak nawiasu otwierającego '('.")
